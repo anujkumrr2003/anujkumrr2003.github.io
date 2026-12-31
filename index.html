@@ -777,6 +777,10 @@
           padding: 18px;
         }
       }
+      #pg .pill:disabled {
+        opacity: 0.4;
+        pointer-events: none;
+      }
     </style>
   </head>
   <body class="intro">
@@ -1020,6 +1024,11 @@
         ><button class="pill f" data-f="web">Websites</button>
       </div>
       <div class="row g-4" id="pr"></div>
+      <nav
+        class="d-flex justify-content-center flex-wrap gap-2 mt-4"
+        id="pg"
+        aria-label="Project pages"
+      ></nav>
     </section>
 
     <section class="container" id="education">
@@ -1255,6 +1264,7 @@
         ["web", "Kozasko", "E-commerce website.", "", "kozasko.com/"],
         ["web", "The Decor Kart", "E-commerce website.", "", "thedecorkart.com/"],
         ["web", "Regali SR", "E-commerce website.", "", "regalisr.com/"],
+        ["web", "Vantara Heritage Official", "Real estate project website.", "", "vantaraheritage.com/"],
       ]
         .map(
           ([k, n, d, t, u]) =>
@@ -1267,19 +1277,48 @@
               )}</div><h3 class="h5">${n}</h3><p class="muted">${d}</p>${chips(t)}</a></div>`,
         )
         .join("");
-      $$(".stat b")[1].textContent = $$(".item").length;
+      $$(".stat b")[1].textContent = $$(".item").length + "+";
+      // filters + pagination (12 per page)
+      const PER = 12;
+      let filter = "all",
+        page = 1;
+      function paginate() {
+        const list = [...$$(".item")].filter(
+          (i) => filter === "all" || i.dataset.type === filter,
+        );
+        const total = Math.ceil(list.length / PER);
+        $$(".item").forEach((i) => i.classList.add("d-none"));
+        list
+          .slice((page - 1) * PER, page * PER)
+          .forEach((i) => i.classList.remove("d-none"));
+        const btn = (to, label, on, off) =>
+          `<button type="button" class="pill${on ? " on" : ""}" data-p="${to}"${on ? ' aria-current="page"' : ""}${off ? " disabled" : ""}>${label}</button>`;
+        $("#pg").innerHTML =
+          total < 2
+            ? ""
+            : btn(page - 1, "Prev", false, page === 1) +
+              Array.from({ length: total }, (_, i) =>
+                btn(i + 1, i + 1, page === i + 1),
+              ).join("") +
+              btn(page + 1, "Next", false, page === total);
+      }
+      $("#pg").onclick = (e) => {
+        const b = e.target.closest("button");
+        if (!b || b.disabled) return;
+        page = +b.dataset.p;
+        paginate();
+        $("#projects").scrollIntoView();
+      };
       $$(".f").forEach(
         (b) =>
           (b.onclick = () => {
             $$(".f").forEach((x) => x.classList.toggle("on", x === b));
-            $$(".item").forEach((i) =>
-              i.classList.toggle(
-                "d-none",
-                b.dataset.f !== "all" && i.dataset.type !== b.dataset.f,
-              ),
-            );
+            filter = b.dataset.f;
+            page = 1;
+            paginate();
           }),
       );
+      paginate();
       const R = ["PHP Developer", "Laravel Developer", "Full Stack Developer"];
       let r = 0,
         n = 0,
@@ -1329,7 +1368,8 @@
             n = parseInt(t.replace("~", ""));
           let i = 0;
           const id = setInterval(() => {
-            el.textContent = (t[0] === "~" ? "~" : "") + ++i;
+            el.textContent =
+              (t[0] === "~" ? "~" : "") + ++i + (t.endsWith("+") ? "+" : "");
             if (i >= n) clearInterval(id);
           }, 900 / n);
         });

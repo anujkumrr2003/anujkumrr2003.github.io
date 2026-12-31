@@ -1125,6 +1125,7 @@
         L = "Laravel, MySQL",
         M = "PHP, MySQL";
       $("#pr").innerHTML = [
+        // New project: ["web", "Name", "Short description", M, "domain.com/"],
         [
           "crm",
           "Lead Management System",
@@ -1229,8 +1230,31 @@
           "Spine Surgeon Jaipur",
           "Healthcare website.",
           L,
-          "https://spinesurgeoninjaipur.com/",
+          "spinesurgeoninjaipur.com/",
         ],
+        ["web", "Ohmburg Website", "Business website.", "", "ohmburg.com/"],
+        ["web", "ARJ Spaces", "Real estate website.", "", "arjspaces.com/"],
+        ["web", "Lozano Realty", "Real estate website.", "", "lozanorealty.in/"],
+        ["web", "Luxury Projects in Noida", "Real estate website.", "", "luxuryprojectsinnoida.com/"],
+        ["web", "Lands Worth Realtty", "Real estate website.", "", "landsworthrealtty.in/"],
+        ["web", "Plots in Dholera SIR", "Real estate website.", "", "plotsindholerasir.in/"],
+        ["web", "Umang City", "Business website.", "", "umangcity.com/"],
+        ["web", "Sterling Security", "Business website.", "", "sterlingsecurity.in/"],
+        ["web", "Top Martialart", "Business website.", "", "topmartialart.com.au/"],
+        ["web", "Explore Escape", "Business website.", "", "exploreescape.in/"],
+        ["web", "Lakhda Charitable Foundation", "Charitable foundation website.", "", "lakhdacharitablefoundation.com/"],
+        ["web", "Peri Winkle Jewels", "Jewellery website.", "", "www.periwinklejewels.com/"],
+        ["web", "BiztoIndia", "Company website.", "", "biztoindia.com/"],
+        ["web", "Friday Wealth", "Business website.", "", "fridaywealth.vip/"],
+        ["web", "Gaur Leisure Park Noida", "Landing page.", "", "gaurleisureparknoida.in/"],
+        ["web", "Detox My Car", "Landing page.", "", "detoxmycar.com/"],
+        ["web", "Khodiyar Mata Mandir", "Landing page.", "", "khodiyarmatamandir.com/"],
+        ["web", "Leased Line Provider Noida", "Landing page.", "", "leasedlineprovidernoida.in/"],
+        ["web", "Sobha Rivana Extension", "Landing page.", "", "sobharivanaextn.in/"],
+        ["web", "Catwalk Botanics", "E-commerce website.", "", "catwalkbotanics.com/"],
+        ["web", "Kozasko", "E-commerce website.", "", "kozasko.com/"],
+        ["web", "The Decor Kart", "E-commerce website.", "", "thedecorkart.com/"],
+        ["web", "Regali SR", "E-commerce website.", "", "regalisr.com/"],
       ]
         .map(
           ([k, n, d, t, u]) =>
@@ -1243,6 +1267,7 @@
               )}</div><h3 class="h5">${n}</h3><p class="muted">${d}</p>${chips(t)}</a></div>`,
         )
         .join("");
+      $$(".stat b")[1].textContent = $$(".item").length;
       $$(".f").forEach(
         (b) =>
           (b.onclick = () => {
